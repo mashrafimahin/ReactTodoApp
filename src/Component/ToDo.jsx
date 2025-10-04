@@ -2,11 +2,16 @@ import { Class, ListDiv, UL } from "../Styles/Component.styles";
 import Title from "./Title";
 import Input from "./Input";
 import ListItem from "./List";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Todo() {
-    const [todo, setTodo] = useState([]);
+    const savedTodo = JSON.parse(localStorage.getItem('data')) || [];
+    const [todo, setTodo] = useState(savedTodo);
     const [editing, setEditing] = useState(null);
+
+    useEffect(() => {
+        localStorage.setItem('data', JSON.stringify(todo))
+    }, [todo])
 
     const addtask = (inputText) => {
         let newTask = {
